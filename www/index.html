@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AccesoMapa</title>
+
+  <!-- Leaflet CSS (mapa) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" />
+
+  <!-- Compilado desde styles.scss -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="toast"></div>
+
+    <main>
+      <!-- Mapa -->
+      <section class="view on" id="v-mapa">
+        <div id="map"></div>
+        <div id="top">
+          <div class="sb">
+            <input id="q" type="text" placeholder="Busca un lugar" aria-label="Buscar lugar" />
+            <button id="qb" aria-label="Buscar">🔍</button>
+          </div>
+          <div id="res"></div>
+          <div id="chips"></div>
+        </div>
+        <div id="hint">Acércate para ver los puntos</div>
+        <div id="rt"></div>
+      </section>
+
+      <!-- Registros y cuenta: se dibujan desde app.ts -->
+      <section class="view" id="v-reg"></section>
+      <section class="view" id="v-cuenta"></section>
+    </main>
+
+    <nav>
+      <button data-t="mapa" class="on"><b>🗺️</b>Mapa</button>
+      <button data-t="reg"><b>📋</b>Registros</button>
+      <button data-t="cuenta"><b>👤</b>Cuenta</button>
+    </nav>
+
+    <!-- Panel para registrar/editar y panel de detalle -->
+    <div class="sheet" id="sh-reg"></div>
+    <div class="sheet" id="sh-det"></div>
+  </div>
+
+  <!-- Tus claves de Supabase (edita config.js) -->
+  <script src="config.js"></script>
+
+  <!-- App compilada y empaquetada desde TypeScript (Leaflet, Supabase y plugins de Capacitor) -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

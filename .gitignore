@@ -1,0 +1,19 @@
+# Librerías descargadas con npm install (se regeneran solas, nunca se suben)
+node_modules/
+
+# Archivos generados por Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+.gradle/
+*.apk
+*.aab
+
+# Editores y sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
