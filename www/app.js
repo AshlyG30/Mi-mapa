@@ -1,3 +1,4 @@
+// src/ts/app.ts
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -30,8 +31,6 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
   mod
 ));
-
-// node_modules/leaflet/dist/leaflet-src.js
 var require_leaflet_src = __commonJS({
   "node_modules/leaflet/dist/leaflet-src.js"(exports, module) {
     (function(global3, factory) {
@@ -49,14 +48,14 @@ var require_leaflet_src = __commonJS({
         }
         return dest;
       }
-      var create$2 = Object.create || /* @__PURE__ */ function() {
+      var create$2 = Object.create || /* @__PURE__ */ (function() {
         function F() {
         }
         return function(proto) {
           F.prototype = proto;
           return new F();
         };
-      }();
+      })();
       function bind(fn, obj) {
         var slice = Array.prototype.slice;
         if (fn.bind) {
@@ -1156,10 +1155,10 @@ var require_leaflet_src = __commonJS({
             point.x * d / this.R
           );
         },
-        bounds: function() {
+        bounds: (function() {
           var d = earthRadius * Math.PI;
           return new Bounds([-d, -d], [d, d]);
-        }()
+        })()
       };
       function Transformation(a, b, c, d) {
         if (isArray(a)) {
@@ -1205,10 +1204,10 @@ var require_leaflet_src = __commonJS({
       var EPSG3857 = extend({}, Earth, {
         code: "EPSG:3857",
         projection: SphericalMercator,
-        transformation: function() {
+        transformation: (function() {
           var scale2 = 0.5 / (Math.PI * SphericalMercator.R);
           return toTransformation(scale2, 0.5, -scale2, 0.5);
-        }()
+        })()
       });
       var EPSG900913 = extend({}, EPSG3857, {
         code: "EPSG:900913"
@@ -1258,7 +1257,7 @@ var require_leaflet_src = __commonJS({
       var mobileOpera = mobile && opera;
       var mobileGecko = mobile && gecko;
       var retina = (window.devicePixelRatio || window.screen.deviceXDPI / window.screen.logicalXDPI) > 1;
-      var passiveEvents = function() {
+      var passiveEvents = (function() {
         var supportsPassiveOption = false;
         try {
           var opts = Object.defineProperty({}, "passive", {
@@ -1271,17 +1270,17 @@ var require_leaflet_src = __commonJS({
         } catch (e) {
         }
         return supportsPassiveOption;
-      }();
-      var canvas$1 = function() {
+      })();
+      var canvas$1 = (function() {
         return !!document.createElement("canvas").getContext;
-      }();
+      })();
       var svg$1 = !!(document.createElementNS && svgCreate("svg").createSVGRect);
-      var inlineSvg = !!svg$1 && function() {
+      var inlineSvg = !!svg$1 && (function() {
         var div = document.createElement("div");
         div.innerHTML = "<svg/>";
         return (div.firstChild && div.firstChild.namespaceURI) === "http://www.w3.org/2000/svg";
-      }();
-      var vml = !svg$1 && function() {
+      })();
+      var vml = !svg$1 && (function() {
         try {
           var div = document.createElement("div");
           div.innerHTML = '<v:shape adj="1"/>';
@@ -1291,7 +1290,7 @@ var require_leaflet_src = __commonJS({
         } catch (e) {
           return false;
         }
-      }();
+      })();
       var mac = navigator.platform.indexOf("Mac") === 0;
       var linux = navigator.platform.indexOf("Linux") === 0;
       function userAgentContains(str) {
@@ -4379,10 +4378,10 @@ var require_leaflet_src = __commonJS({
       var EPSG3395 = extend({}, Earth, {
         code: "EPSG:3395",
         projection: Mercator,
-        transformation: function() {
+        transformation: (function() {
           var scale2 = 0.5 / (Math.PI * Mercator.R);
           return toTransformation(scale2, 0.5, -scale2, 0.5);
-        }()
+        })()
       });
       var EPSG4326 = extend({}, Earth, {
         code: "EPSG:4326",
@@ -8584,7 +8583,7 @@ var require_leaflet_src = __commonJS({
       function canvas(options) {
         return Browser3.canvas ? new Canvas(options) : null;
       }
-      var vmlCreate = function() {
+      var vmlCreate = (function() {
         try {
           document.namespaces.add("lvml", "urn:schemas-microsoft-com:vml");
           return function(name) {
@@ -8595,7 +8594,7 @@ var require_leaflet_src = __commonJS({
         return function(name) {
           return document.createElement("<" + name + ' xmlns="urn:schemas-microsoft.com:vml" class="lvml">');
         };
-      }();
+      })();
       var vmlMixin = {
         _initContainer: function() {
           this._container = create$1("div", "leaflet-vml-container");
@@ -9580,9 +9579,30 @@ var require_leaflet_src = __commonJS({
     });
   }
 });
-
-// node_modules/@capacitor/core/dist/index.js
-var createCapacitorPlatforms, initPlatforms, CapacitorPlatforms, addPlatform, setPlatform, ExceptionCode, CapacitorException, getPlatformId, createCapacitor, initCapacitorGlobal, Capacitor, registerPlugin, Plugins, WebPlugin, encode, decode, CapacitorCookiesPluginWeb, CapacitorCookies, readBlobAsBase64, normalizeHttpHeaders, buildUrlParams, buildRequestInit, CapacitorHttpPluginWeb, CapacitorHttp;
+var createCapacitorPlatforms;
+var initPlatforms;
+var CapacitorPlatforms;
+var addPlatform;
+var setPlatform;
+var ExceptionCode;
+var CapacitorException;
+var getPlatformId;
+var createCapacitor;
+var initCapacitorGlobal;
+var Capacitor;
+var registerPlugin;
+var Plugins;
+var WebPlugin;
+var encode;
+var decode;
+var CapacitorCookiesPluginWeb;
+var CapacitorCookies;
+var readBlobAsBase64;
+var normalizeHttpHeaders;
+var buildUrlParams;
+var buildRequestInit;
+var CapacitorHttpPluginWeb;
+var CapacitorHttp;
 var init_dist = __esm({
   "node_modules/@capacitor/core/dist/index.js"() {
     createCapacitorPlatforms = (win) => {
@@ -10106,14 +10126,13 @@ var init_dist = __esm({
     });
   }
 });
-
-// node_modules/@capacitor/geolocation/dist/esm/web.js
 var web_exports = {};
 __export(web_exports, {
   Geolocation: () => Geolocation,
   GeolocationWeb: () => GeolocationWeb
 });
-var GeolocationWeb, Geolocation;
+var GeolocationWeb;
+var Geolocation;
 var init_web = __esm({
   "node_modules/@capacitor/geolocation/dist/esm/web.js"() {
     init_dist();
@@ -10154,8 +10173,6 @@ var init_web = __esm({
     Geolocation = new GeolocationWeb();
   }
 });
-
-// node_modules/@capacitor/app/dist/esm/web.js
 var web_exports2 = {};
 __export(web_exports2, {
   AppWeb: () => AppWeb
@@ -10198,14 +10215,13 @@ var init_web2 = __esm({
     };
   }
 });
-
-// node_modules/@capacitor/browser/dist/esm/web.js
 var web_exports3 = {};
 __export(web_exports3, {
   Browser: () => Browser,
   BrowserWeb: () => BrowserWeb
 });
-var BrowserWeb, Browser;
+var BrowserWeb;
+var Browser;
 var init_web3 = __esm({
   "node_modules/@capacitor/browser/dist/esm/web.js"() {
     init_dist();
@@ -10232,17 +10248,11 @@ var init_web3 = __esm({
     Browser = new BrowserWeb();
   }
 });
-
-// src/ts/app.ts
 var import_leaflet = __toESM(require_leaflet_src());
-
-// node_modules/@supabase/supabase-js/dist/tracingRegistry.mjs
-var EXTRACTOR_KEY = Symbol.for("@supabase/supabase-js.traceContextExtractor");
+var EXTRACTOR_KEY = /* @__PURE__ */ Symbol.for("@supabase/supabase-js.traceContextExtractor");
 function getTraceContextExtractor() {
   return globalThis[EXTRACTOR_KEY];
 }
-
-// node_modules/tslib/tslib.es6.mjs
 function __rest(s, e) {
   var t = {};
   for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
@@ -10281,16 +10291,12 @@ function __awaiter(thisArg, _arguments, P, generator) {
     step((generator = generator.apply(thisArg, _arguments || [])).next());
   });
 }
-
-// node_modules/@supabase/functions-js/dist/module/helper.js
 var resolveFetch = (customFetch) => {
   if (customFetch) {
     return (...args) => customFetch(...args);
   }
   return (...args) => fetch(...args);
 };
-
-// node_modules/@supabase/functions-js/dist/module/types.js
 var FunctionsError = class extends Error {
   constructor(message, name = "FunctionsError", context) {
     super(message);
@@ -10338,8 +10344,6 @@ var FunctionRegion;
   FunctionRegion2["UsWest1"] = "us-west-1";
   FunctionRegion2["UsWest2"] = "us-west-2";
 })(FunctionRegion || (FunctionRegion = {}));
-
-// node_modules/@supabase/functions-js/dist/module/FunctionsClient.js
 var FunctionsClient = class {
   /**
    * Creates a new Functions client bound to an Edge Functions URL.
@@ -10613,8 +10617,6 @@ var FunctionsClient = class {
     });
   }
 };
-
-// node_modules/@supabase/postgrest-js/dist/index.mjs
 var PostgrestError = class extends Error {
   /**
   * @example
@@ -12587,811 +12589,811 @@ var PostgrestQueryBuilder = class {
     };
   }
   /**
-  * Perform a SELECT query on the table or view.
-  *
-  * @param columns - The columns to retrieve, separated by commas. Columns can be renamed when returned with `customName:columnName`
-  *
-  * @param options - Named parameters
-  *
-  * @param options.head - When set to `true`, `data` will not be returned.
-  * Useful if you only need the count.
-  *
-  * @param options.count - Count algorithm to use to count rows in the table or view.
-  *
-  * `"exact"`: Exact but slow count algorithm. Performs a `COUNT(*)` under the
-  * hood.
-  *
-  * `"planned"`: Approximated but fast count algorithm. Uses the Postgres
-  * statistics under the hood.
-  *
-  * `"estimated"`: Uses exact count for low numbers and planned count for high
-  * numbers.
-  *
-  * @remarks
-  * When using `count` with `.range()` or `.limit()`, the returned `count` is the total number of rows
-  * that match your filters, not the number of rows in the current page. Use this to build pagination UI.
+    * Perform a SELECT query on the table or view.
+    *
+    * @param columns - The columns to retrieve, separated by commas. Columns can be renamed when returned with `customName:columnName`
+    *
+    * @param options - Named parameters
+    *
+    * @param options.head - When set to `true`, `data` will not be returned.
+    * Useful if you only need the count.
+    *
+    * @param options.count - Count algorithm to use to count rows in the table or view.
+    *
+    * `"exact"`: Exact but slow count algorithm. Performs a `COUNT(*)` under the
+    * hood.
+    *
+    * `"planned"`: Approximated but fast count algorithm. Uses the Postgres
+    * statistics under the hood.
+    *
+    * `"estimated"`: Uses exact count for low numbers and planned count for high
+    * numbers.
+    *
+    * @remarks
+    * When using `count` with `.range()` or `.limit()`, the returned `count` is the total number of rows
+    * that match your filters, not the number of rows in the current page. Use this to build pagination UI.
   
-  * - By default, Supabase projects return a maximum of 1,000 rows. This setting can be changed in your project's [API settings](/dashboard/project/_/settings/api). It's recommended that you keep it low to limit the payload size of accidental or malicious requests. You can use `range()` queries to paginate through your data.
-  * - `select()` can be combined with [Filters](/docs/reference/javascript/using-filters)
-  * - `select()` can be combined with [Modifiers](/docs/reference/javascript/using-modifiers)
-  * - `apikey` is a reserved keyword if you're using the [Supabase Platform](/docs/guides/platform) and [should be avoided as a column name](https://github.com/supabase/supabase/issues/5465). *
-  * @category Database
-  *
-  * @example Getting your data
-  * ```js
-  * const { data, error } = await supabase
-  *   .from('characters')
-  *   .select()
-  * ```
-  *
-  * @exampleSql Getting your data
-  * ```sql
-  * create table
-  *   characters (id int8 primary key, name text);
-  *
-  * insert into
-  *   characters (id, name)
-  * values
-  *   (1, 'Harry'),
-  *   (2, 'Frodo'),
-  *   (3, 'Katniss');
-  * ```
-  *
-  * @exampleResponse Getting your data
-  * ```json
-  * {
-  *   "data": [
-  *     {
-  *       "id": 1,
-  *       "name": "Harry"
-  *     },
-  *     {
-  *       "id": 2,
-  *       "name": "Frodo"
-  *     },
-  *     {
-  *       "id": 3,
-  *       "name": "Katniss"
-  *     }
-  *   ],
-  *   "status": 200,
-  *   "statusText": "OK"
-  * }
-  * ```
-  *
-  * @exampleDescription Handling errors
-  * The most useful field on a Postgres error is usually `hint` — when the database knows the fix, it puts the literal SQL there. For example, a permission-denied error (`code: '42501'`) arrives with a `hint` like `"Grant the required privileges to the current role with: GRANT SELECT ON public.characters TO anon;"`. Log the full `error` object so the hint isn't hidden behind `error.message`.
-  *
-  * @example Handling errors
-  * ```js
-  * const { data, error } = await supabase.from('characters').select()
-  * if (error) {
-  *   // Logs the full error: message, code, details, and hint.
-  *   console.error(error)
-  *   return
-  * }
-  * ```
-  *
-  * @exampleResponse Handling errors
-  * ```json
-  * {
-  *   "error": {
-  *     "code": "42501",
-  *     "details": null,
-  *     "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.characters TO anon;",
-  *     "message": "permission denied for table characters"
-  *   },
-  *   "status": 401,
-  *   "statusText": ""
-  * }
-  * ```
-  *
-  * @example Selecting specific columns
-  * ```js
-  * const { data, error } = await supabase
-  *   .from('characters')
-  *   .select('name')
-  * ```
-  *
-  * @exampleSql Selecting specific columns
-  * ```sql
-  * create table
-  *   characters (id int8 primary key, name text);
-  *
-  * insert into
-  *   characters (id, name)
-  * values
-  *   (1, 'Frodo'),
-  *   (2, 'Harry'),
-  *   (3, 'Katniss');
-  * ```
-  *
-  * @exampleResponse Selecting specific columns
-  * ```json
-  * {
-  *   "data": [
-  *     {
-  *       "name": "Frodo"
-  *     },
-  *     {
-  *       "name": "Harry"
-  *     },
-  *     {
-  *       "name": "Katniss"
-  *     }
-  *   ],
-  *   "status": 200,
-  *   "statusText": "OK"
-  * }
-  * ```
-  *
-  * @exampleDescription Query referenced tables
-  * If your database has foreign key relationships, you can query related tables too.
-  *
-  * @example Query referenced tables
-  * ```js
-  * const { data, error } = await supabase
-  *   .from('orchestral_sections')
-  *   .select(`
-  *     name,
-  *     instruments (
-  *       name
-  *     )
-  *   `)
-  * ```
-  *
-  * @exampleSql Query referenced tables
-  * ```sql
-  * create table
-  *   orchestral_sections (id int8 primary key, name text);
-  * create table
-  *   instruments (
-  *     id int8 primary key,
-  *     section_id int8 not null references orchestral_sections,
-  *     name text
-  *   );
-  *
-  * insert into
-  *   orchestral_sections (id, name)
-  * values
-  *   (1, 'strings'),
-  *   (2, 'woodwinds');
-  * insert into
-  *   instruments (id, section_id, name)
-  * values
-  *   (1, 2, 'flute'),
-  *   (2, 1, 'violin');
-  * ```
-  *
-  * @exampleResponse Query referenced tables
-  * ```json
-  * {
-  *   "data": [
-  *     {
-  *       "name": "strings",
-  *       "instruments": [
-  *         {
-  *           "name": "violin"
-  *         }
-  *       ]
-  *     },
-  *     {
-  *       "name": "woodwinds",
-  *       "instruments": [
-  *         {
-  *           "name": "flute"
-  *         }
-  *       ]
-  *     }
-  *   ],
-  *   "status": 200,
-  *   "statusText": "OK"
-  * }
-  * ```
-  *
-  * @exampleDescription Query referenced tables with spaces in their names
-  * If your table name contains spaces, you must use double quotes in the `select` statement to reference the table.
-  *
-  * @example Query referenced tables with spaces in their names
-  * ```js
-  * const { data, error } = await supabase
-  *   .from('orchestral sections')
-  *   .select(`
-  *     name,
-  *     "musical instruments" (
-  *       name
-  *     )
-  *   `)
-  * ```
-  *
-  * @exampleSql Query referenced tables with spaces in their names
-  * ```sql
-  * create table
-  *   "orchestral sections" (id int8 primary key, name text);
-  * create table
-  *   "musical instruments" (
-  *     id int8 primary key,
-  *     section_id int8 not null references "orchestral sections",
-  *     name text
-  *   );
-  *
-  * insert into
-  *   "orchestral sections" (id, name)
-  * values
-  *   (1, 'strings'),
-  *   (2, 'woodwinds');
-  * insert into
-  *   "musical instruments" (id, section_id, name)
-  * values
-  *   (1, 2, 'flute'),
-  *   (2, 1, 'violin');
-  * ```
-  *
-  * @exampleResponse Query referenced tables with spaces in their names
-  * ```json
-  * {
-  *   "data": [
-  *     {
-  *       "name": "strings",
-  *       "musical instruments": [
-  *         {
-  *           "name": "violin"
-  *         }
-  *       ]
-  *     },
-  *     {
-  *       "name": "woodwinds",
-  *       "musical instruments": [
-  *         {
-  *           "name": "flute"
-  *         }
-  *       ]
-  *     }
-  *   ],
-  *   "status": 200,
-  *   "statusText": "OK"
-  * }
-  * ```
-  *
-  * @exampleDescription Query referenced tables through a join table
-  * If you're in a situation where your tables are **NOT** directly
-  * related, but instead are joined by a _join table_, you can still use
-  * the `select()` method to query the related data. The join table needs
-  * to have the foreign keys as part of its composite primary key.
-  *
-  * @example Query referenced tables through a join table
-  * ```ts
-  * const { data, error } = await supabase
-  *   .from('users')
-  *   .select(`
-  *     name,
-  *     teams (
-  *       name
-  *     )
-  *   `)
-  *   
-  * ```
-  *
-  * @exampleSql Query referenced tables through a join table
-  * ```sql
-  * create table
-  *   users (
-  *     id int8 primary key,
-  *     name text
-  *   );
-  * create table
-  *   teams (
-  *     id int8 primary key,
-  *     name text
-  *   );
-  * -- join table
-  * create table
-  *   users_teams (
-  *     user_id int8 not null references users,
-  *     team_id int8 not null references teams,
-  *     -- both foreign keys must be part of a composite primary key
-  *     primary key (user_id, team_id)
-  *   );
-  *
-  * insert into
-  *   users (id, name)
-  * values
-  *   (1, 'Kiran'),
-  *   (2, 'Evan');
-  * insert into
-  *   teams (id, name)
-  * values
-  *   (1, 'Green'),
-  *   (2, 'Blue');
-  * insert into
-  *   users_teams (user_id, team_id)
-  * values
-  *   (1, 1),
-  *   (1, 2),
-  *   (2, 2);
-  * ```
-  *
-  * @exampleResponse Query referenced tables through a join table
-  * ```json
-  *   {
-  *     "data": [
-  *       {
-  *         "name": "Kiran",
-  *         "teams": [
-  *           {
-  *             "name": "Green"
-  *           },
-  *           {
-  *             "name": "Blue"
-  *           }
-  *         ]
-  *       },
-  *       {
-  *         "name": "Evan",
-  *         "teams": [
-  *           {
-  *             "name": "Blue"
-  *           }
-  *         ]
-  *       }
-  *     ],
-  *     "status": 200,
-  *     "statusText": "OK"
-  *   }
-  *   
-  * ```
-  *
-  * @exampleDescription Query the same referenced table multiple times
-  * If you need to query the same referenced table twice, use the name of the
-  * joined column to identify which join to use. You can also give each
-  * column an alias.
-  *
-  * @example Query the same referenced table multiple times
-  * ```ts
-  * const { data, error } = await supabase
-  *   .from('messages')
-  *   .select(`
-  *     content,
-  *     from:sender_id(name),
-  *     to:receiver_id(name)
-  *   `)
-  *
-  * // To infer types, use the name of the table (in this case `users`) and
-  * // the name of the foreign key constraint.
-  * const { data, error } = await supabase
-  *   .from('messages')
-  *   .select(`
-  *     content,
-  *     from:users!messages_sender_id_fkey(name),
-  *     to:users!messages_receiver_id_fkey(name)
-  *   `)
-  * ```
-  *
-  * @exampleSql Query the same referenced table multiple times
-  * ```sql
-  *  create table
-  *  users (id int8 primary key, name text);
-  *
-  *  create table
-  *    messages (
-  *      sender_id int8 not null references users,
-  *      receiver_id int8 not null references users,
-  *      content text
-  *    );
-  *
-  *  insert into
-  *    users (id, name)
-  *  values
-  *    (1, 'Kiran'),
-  *    (2, 'Evan');
-  *
-  *  insert into
-  *    messages (sender_id, receiver_id, content)
-  *  values
-  *    (1, 2, '👋');
-  *  ```
-  * ```
-  *
-  * @exampleResponse Query the same referenced table multiple times
-  * ```json
-  * {
-  *   "data": [
-  *     {
-  *       "content": "👋",
-  *       "from": {
-  *         "name": "Kiran"
-  *       },
-  *       "to": {
-  *         "name": "Evan"
-  *       }
-  *     }
-  *   ],
-  *   "status": 200,
-  *   "statusText": "OK"
-  * }
-  * ```
-  *
-  * @exampleDescription Query nested foreign tables through a join table
-  * You can use the result of a joined table to gather data in
-  * another foreign table. With multiple references to the same foreign
-  * table you must specify the column on which to conduct the join.
-  *
-  * @example Query nested foreign tables through a join table
-  * ```ts
-  *   const { data, error } = await supabase
-  *     .from('games')
-  *     .select(`
-  *       game_id:id,
-  *       away_team:teams!games_away_team_fkey (
-  *         users (
-  *           id,
-  *           name
-  *         )
-  *       )
-  *     `)
-  *   
-  * ```
-  *
-  * @exampleSql Query nested foreign tables through a join table
-  * ```sql
-  * ```sql
-  * create table
-  *   users (
-  *     id int8 primary key,
-  *     name text
-  *   );
-  * create table
-  *   teams (
-  *     id int8 primary key,
-  *     name text
-  *   );
-  * -- join table
-  * create table
-  *   users_teams (
-  *     user_id int8 not null references users,
-  *     team_id int8 not null references teams,
-  *
-  *     primary key (user_id, team_id)
-  *   );
-  * create table
-  *   games (
-  *     id int8 primary key,
-  *     home_team int8 not null references teams,
-  *     away_team int8 not null references teams,
-  *     name text
-  *   );
-  *
-  * insert into users (id, name)
-  * values
-  *   (1, 'Kiran'),
-  *   (2, 'Evan');
-  * insert into
-  *   teams (id, name)
-  * values
-  *   (1, 'Green'),
-  *   (2, 'Blue');
-  * insert into
-  *   users_teams (user_id, team_id)
-  * values
-  *   (1, 1),
-  *   (1, 2),
-  *   (2, 2);
-  * insert into
-  *   games (id, home_team, away_team, name)
-  * values
-  *   (1, 1, 2, 'Green vs Blue'),
-  *   (2, 2, 1, 'Blue vs Green');
-  * ```
-  *
-  * @exampleResponse Query nested foreign tables through a join table
-  * ```json
-  *   {
-  *     "data": [
-  *       {
-  *         "game_id": 1,
-  *         "away_team": {
-  *           "users": [
-  *             {
-  *               "id": 1,
-  *               "name": "Kiran"
-  *             },
-  *             {
-  *               "id": 2,
-  *               "name": "Evan"
-  *             }
-  *           ]
-  *         }
-  *       },
-  *       {
-  *         "game_id": 2,
-  *         "away_team": {
-  *           "users": [
-  *             {
-  *               "id": 1,
-  *               "name": "Kiran"
-  *             }
-  *           ]
-  *         }
-  *       }
-  *     ],
-  *     "status": 200,
-  *     "statusText": "OK"
-  *   }
-  *   
-  * ```
-  *
-  * @exampleDescription Filtering through referenced tables
-  * If the filter on a referenced table's column is not satisfied, the referenced
-  * table returns `[]` or `null` but the parent table is not filtered out.
-  * If you want to filter out the parent table rows, use the `!inner` hint
-  *
-  * @example Filtering through referenced tables
-  * ```ts
-  * const { data, error } = await supabase
-  *   .from('instruments')
-  *   .select('name, orchestral_sections(*)')
-  *   .eq('orchestral_sections.name', 'percussion')
-  * ```
-  *
-  * @exampleSql Filtering through referenced tables
-  * ```sql
-  * create table
-  *   orchestral_sections (id int8 primary key, name text);
-  * create table
-  *   instruments (
-  *     id int8 primary key,
-  *     section_id int8 not null references orchestral_sections,
-  *     name text
-  *   );
-  *
-  * insert into
-  *   orchestral_sections (id, name)
-  * values
-  *   (1, 'strings'),
-  *   (2, 'woodwinds');
-  * insert into
-  *   instruments (id, section_id, name)
-  * values
-  *   (1, 2, 'flute'),
-  *   (2, 1, 'violin');
-  * ```
-  *
-  * @exampleResponse Filtering through referenced tables
-  * ```json
-  * {
-  *   "data": [
-  *     {
-  *       "name": "flute",
-  *       "orchestral_sections": null
-  *     },
-  *     {
-  *       "name": "violin",
-  *       "orchestral_sections": null
-  *     }
-  *   ],
-  *   "status": 200,
-  *   "statusText": "OK"
-  * }
-  * ```
-  *
-  * @exampleDescription Querying referenced table with count
-  * You can get the number of rows in a related table by using the
-  * **count** property.
-  *
-  * @example Querying referenced table with count
-  * ```ts
-  * const { data, error } = await supabase
-  *   .from('orchestral_sections')
-  *   .select(`*, instruments(count)`)
-  * ```
-  *
-  * @exampleSql Querying referenced table with count
-  * ```sql
-  * create table orchestral_sections (
-  *   "id" "uuid" primary key default "extensions"."uuid_generate_v4"() not null,
-  *   "name" text
-  * );
-  *
-  * create table characters (
-  *   "id" "uuid" primary key default "extensions"."uuid_generate_v4"() not null,
-  *   "name" text,
-  *   "section_id" "uuid" references public.orchestral_sections on delete cascade
-  * );
-  *
-  * with section as (
-  *   insert into orchestral_sections (name)
-  *   values ('strings') returning id
-  * )
-  * insert into instruments (name, section_id) values
-  * ('violin', (select id from section)),
-  * ('viola', (select id from section)),
-  * ('cello', (select id from section)),
-  * ('double bass', (select id from section));
-  * ```
-  *
-  * @exampleResponse Querying referenced table with count
-  * ```json
-  * [
-  *   {
-  *     "id": "693694e7-d993-4360-a6d7-6294e325d9b6",
-  *     "name": "strings",
-  *     "instruments": [
-  *       {
-  *         "count": 4
-  *       }
-  *     ]
-  *   }
-  * ]
-  * ```
-  *
-  * @exampleDescription Querying with count option
-  * You can get the number of rows by using the
-  * [count](/docs/reference/javascript/select#parameters) option.
-  *
-  * @example Querying with count option
-  * ```ts
-  * const { count, error } = await supabase
-  *   .from('characters')
-  *   .select('*', { count: 'exact', head: true })
-  * ```
-  *
-  * @exampleSql Querying with count option
-  * ```sql
-  * create table
-  *   characters (id int8 primary key, name text);
-  *
-  * insert into
-  *   characters (id, name)
-  * values
-  *   (1, 'Luke'),
-  *   (2, 'Leia'),
-  *   (3, 'Han');
-  * ```
-  *
-  * @exampleResponse Querying with count option
-  * ```json
-  * {
-  *   "count": 3,
-  *   "status": 200,
-  *   "statusText": "OK"
-  * }
-  * ```
-  *
-  * @exampleDescription Querying JSON data
-  * You can select and filter data inside of
-  * [JSON](/docs/guides/database/json) columns. Postgres offers some
-  * [operators](/docs/guides/database/json#query-the-jsonb-data) for
-  * querying JSON data.
-  *
-  * @example Querying JSON data
-  * ```ts
-  * const { data, error } = await supabase
-  *   .from('users')
-  *   .select(`
-  *     id, name,
-  *     address->city
-  *   `)
-  * ```
-  *
-  * @exampleSql Querying JSON data
-  * ```sql
-  * create table
-  *   users (
-  *     id int8 primary key,
-  *     name text,
-  *     address jsonb
-  *   );
-  *
-  * insert into
-  *   users (id, name, address)
-  * values
-  *   (1, 'Frodo', '{"city":"Hobbiton"}');
-  * ```
-  *
-  * @exampleResponse Querying JSON data
-  * ```json
-  * {
-  *   "data": [
-  *     {
-  *       "id": 1,
-  *       "name": "Frodo",
-  *       "city": "Hobbiton"
-  *     }
-  *   ],
-  *   "status": 200,
-  *   "statusText": "OK"
-  * }
-  * ```
-  *
-  * @exampleDescription Querying referenced table with inner join
-  * If you don't want to return the referenced table contents, you can leave the parenthesis empty.
-  * Like `.select('name, orchestral_sections!inner()')`.
-  *
-  * @example Querying referenced table with inner join
-  * ```ts
-  * const { data, error } = await supabase
-  *   .from('instruments')
-  *   .select('name, orchestral_sections!inner(name)')
-  *   .eq('orchestral_sections.name', 'woodwinds')
-  *   .limit(1)
-  * ```
-  *
-  * @exampleSql Querying referenced table with inner join
-  * ```sql
-  * create table orchestral_sections (
-  *   "id" "uuid" primary key default "extensions"."uuid_generate_v4"() not null,
-  *   "name" text
-  * );
-  *
-  * create table instruments (
-  *   "id" "uuid" primary key default "extensions"."uuid_generate_v4"() not null,
-  *   "name" text,
-  *   "section_id" "uuid" references public.orchestral_sections on delete cascade
-  * );
-  *
-  * with section as (
-  *   insert into orchestral_sections (name)
-  *   values ('woodwinds') returning id
-  * )
-  * insert into instruments (name, section_id) values
-  * ('flute', (select id from section)),
-  * ('clarinet', (select id from section)),
-  * ('bassoon', (select id from section)),
-  * ('piccolo', (select id from section));
-  * ```
-  *
-  * @exampleResponse Querying referenced table with inner join
-  * ```json
-  * {
-  *   "data": [
-  *     {
-  *       "name": "flute",
-  *       "orchestral_sections": {"name": "woodwinds"}
-  *     }
-  *   ],
-  *   "status": 200,
-  *   "statusText": "OK"
-  * }
-  * ```
-  *
-  * @exampleDescription Switching schemas per query
-  * In addition to setting the schema during initialization, you can also switch schemas on a per-query basis.
-  * Make sure you've set up your [database privileges and API settings](/docs/guides/api/using-custom-schemas).
-  *
-  * @example Switching schemas per query
-  * ```ts
-  * const { data, error } = await supabase
-  *   .schema('myschema')
-  *   .from('mytable')
-  *   .select()
-  * ```
-  *
-  * @exampleSql Switching schemas per query
-  * ```sql
-  * create schema myschema;
-  *
-  * create table myschema.mytable (
-  *   id uuid primary key default gen_random_uuid(),
-  *   data text
-  * );
-  *
-  * insert into myschema.mytable (data) values ('mydata');
-  * ```
-  *
-  * @exampleResponse Switching schemas per query
-  * ```json
-  * {
-  *   "data": [
-  *     {
-  *       "id": "4162e008-27b0-4c0f-82dc-ccaeee9a624d",
-  *       "data": "mydata"
-  *     }
-  *   ],
-  *   "status": 200,
-  *   "statusText": "OK"
-  * }
-  * ```
-  */
+    * - By default, Supabase projects return a maximum of 1,000 rows. This setting can be changed in your project's [API settings](/dashboard/project/_/settings/api). It's recommended that you keep it low to limit the payload size of accidental or malicious requests. You can use `range()` queries to paginate through your data.
+    * - `select()` can be combined with [Filters](/docs/reference/javascript/using-filters)
+    * - `select()` can be combined with [Modifiers](/docs/reference/javascript/using-modifiers)
+    * - `apikey` is a reserved keyword if you're using the [Supabase Platform](/docs/guides/platform) and [should be avoided as a column name](https://github.com/supabase/supabase/issues/5465). *
+    * @category Database
+    *
+    * @example Getting your data
+    * ```js
+    * const { data, error } = await supabase
+    *   .from('characters')
+    *   .select()
+    * ```
+    *
+    * @exampleSql Getting your data
+    * ```sql
+    * create table
+    *   characters (id int8 primary key, name text);
+    *
+    * insert into
+    *   characters (id, name)
+    * values
+    *   (1, 'Harry'),
+    *   (2, 'Frodo'),
+    *   (3, 'Katniss');
+    * ```
+    *
+    * @exampleResponse Getting your data
+    * ```json
+    * {
+    *   "data": [
+    *     {
+    *       "id": 1,
+    *       "name": "Harry"
+    *     },
+    *     {
+    *       "id": 2,
+    *       "name": "Frodo"
+    *     },
+    *     {
+    *       "id": 3,
+    *       "name": "Katniss"
+    *     }
+    *   ],
+    *   "status": 200,
+    *   "statusText": "OK"
+    * }
+    * ```
+    *
+    * @exampleDescription Handling errors
+    * The most useful field on a Postgres error is usually `hint` — when the database knows the fix, it puts the literal SQL there. For example, a permission-denied error (`code: '42501'`) arrives with a `hint` like `"Grant the required privileges to the current role with: GRANT SELECT ON public.characters TO anon;"`. Log the full `error` object so the hint isn't hidden behind `error.message`.
+    *
+    * @example Handling errors
+    * ```js
+    * const { data, error } = await supabase.from('characters').select()
+    * if (error) {
+    *   // Logs the full error: message, code, details, and hint.
+    *   console.error(error)
+    *   return
+    * }
+    * ```
+    *
+    * @exampleResponse Handling errors
+    * ```json
+    * {
+    *   "error": {
+    *     "code": "42501",
+    *     "details": null,
+    *     "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.characters TO anon;",
+    *     "message": "permission denied for table characters"
+    *   },
+    *   "status": 401,
+    *   "statusText": ""
+    * }
+    * ```
+    *
+    * @example Selecting specific columns
+    * ```js
+    * const { data, error } = await supabase
+    *   .from('characters')
+    *   .select('name')
+    * ```
+    *
+    * @exampleSql Selecting specific columns
+    * ```sql
+    * create table
+    *   characters (id int8 primary key, name text);
+    *
+    * insert into
+    *   characters (id, name)
+    * values
+    *   (1, 'Frodo'),
+    *   (2, 'Harry'),
+    *   (3, 'Katniss');
+    * ```
+    *
+    * @exampleResponse Selecting specific columns
+    * ```json
+    * {
+    *   "data": [
+    *     {
+    *       "name": "Frodo"
+    *     },
+    *     {
+    *       "name": "Harry"
+    *     },
+    *     {
+    *       "name": "Katniss"
+    *     }
+    *   ],
+    *   "status": 200,
+    *   "statusText": "OK"
+    * }
+    * ```
+    *
+    * @exampleDescription Query referenced tables
+    * If your database has foreign key relationships, you can query related tables too.
+    *
+    * @example Query referenced tables
+    * ```js
+    * const { data, error } = await supabase
+    *   .from('orchestral_sections')
+    *   .select(`
+    *     name,
+    *     instruments (
+    *       name
+    *     )
+    *   `)
+    * ```
+    *
+    * @exampleSql Query referenced tables
+    * ```sql
+    * create table
+    *   orchestral_sections (id int8 primary key, name text);
+    * create table
+    *   instruments (
+    *     id int8 primary key,
+    *     section_id int8 not null references orchestral_sections,
+    *     name text
+    *   );
+    *
+    * insert into
+    *   orchestral_sections (id, name)
+    * values
+    *   (1, 'strings'),
+    *   (2, 'woodwinds');
+    * insert into
+    *   instruments (id, section_id, name)
+    * values
+    *   (1, 2, 'flute'),
+    *   (2, 1, 'violin');
+    * ```
+    *
+    * @exampleResponse Query referenced tables
+    * ```json
+    * {
+    *   "data": [
+    *     {
+    *       "name": "strings",
+    *       "instruments": [
+    *         {
+    *           "name": "violin"
+    *         }
+    *       ]
+    *     },
+    *     {
+    *       "name": "woodwinds",
+    *       "instruments": [
+    *         {
+    *           "name": "flute"
+    *         }
+    *       ]
+    *     }
+    *   ],
+    *   "status": 200,
+    *   "statusText": "OK"
+    * }
+    * ```
+    *
+    * @exampleDescription Query referenced tables with spaces in their names
+    * If your table name contains spaces, you must use double quotes in the `select` statement to reference the table.
+    *
+    * @example Query referenced tables with spaces in their names
+    * ```js
+    * const { data, error } = await supabase
+    *   .from('orchestral sections')
+    *   .select(`
+    *     name,
+    *     "musical instruments" (
+    *       name
+    *     )
+    *   `)
+    * ```
+    *
+    * @exampleSql Query referenced tables with spaces in their names
+    * ```sql
+    * create table
+    *   "orchestral sections" (id int8 primary key, name text);
+    * create table
+    *   "musical instruments" (
+    *     id int8 primary key,
+    *     section_id int8 not null references "orchestral sections",
+    *     name text
+    *   );
+    *
+    * insert into
+    *   "orchestral sections" (id, name)
+    * values
+    *   (1, 'strings'),
+    *   (2, 'woodwinds');
+    * insert into
+    *   "musical instruments" (id, section_id, name)
+    * values
+    *   (1, 2, 'flute'),
+    *   (2, 1, 'violin');
+    * ```
+    *
+    * @exampleResponse Query referenced tables with spaces in their names
+    * ```json
+    * {
+    *   "data": [
+    *     {
+    *       "name": "strings",
+    *       "musical instruments": [
+    *         {
+    *           "name": "violin"
+    *         }
+    *       ]
+    *     },
+    *     {
+    *       "name": "woodwinds",
+    *       "musical instruments": [
+    *         {
+    *           "name": "flute"
+    *         }
+    *       ]
+    *     }
+    *   ],
+    *   "status": 200,
+    *   "statusText": "OK"
+    * }
+    * ```
+    *
+    * @exampleDescription Query referenced tables through a join table
+    * If you're in a situation where your tables are **NOT** directly
+    * related, but instead are joined by a _join table_, you can still use
+    * the `select()` method to query the related data. The join table needs
+    * to have the foreign keys as part of its composite primary key.
+    *
+    * @example Query referenced tables through a join table
+    * ```ts
+    * const { data, error } = await supabase
+    *   .from('users')
+    *   .select(`
+    *     name,
+    *     teams (
+    *       name
+    *     )
+    *   `)
+    *
+    * ```
+    *
+    * @exampleSql Query referenced tables through a join table
+    * ```sql
+    * create table
+    *   users (
+    *     id int8 primary key,
+    *     name text
+    *   );
+    * create table
+    *   teams (
+    *     id int8 primary key,
+    *     name text
+    *   );
+    * -- join table
+    * create table
+    *   users_teams (
+    *     user_id int8 not null references users,
+    *     team_id int8 not null references teams,
+    *     -- both foreign keys must be part of a composite primary key
+    *     primary key (user_id, team_id)
+    *   );
+    *
+    * insert into
+    *   users (id, name)
+    * values
+    *   (1, 'Kiran'),
+    *   (2, 'Evan');
+    * insert into
+    *   teams (id, name)
+    * values
+    *   (1, 'Green'),
+    *   (2, 'Blue');
+    * insert into
+    *   users_teams (user_id, team_id)
+    * values
+    *   (1, 1),
+    *   (1, 2),
+    *   (2, 2);
+    * ```
+    *
+    * @exampleResponse Query referenced tables through a join table
+    * ```json
+    *   {
+    *     "data": [
+    *       {
+    *         "name": "Kiran",
+    *         "teams": [
+    *           {
+    *             "name": "Green"
+    *           },
+    *           {
+    *             "name": "Blue"
+    *           }
+    *         ]
+    *       },
+    *       {
+    *         "name": "Evan",
+    *         "teams": [
+    *           {
+    *             "name": "Blue"
+    *           }
+    *         ]
+    *       }
+    *     ],
+    *     "status": 200,
+    *     "statusText": "OK"
+    *   }
+    *
+    * ```
+    *
+    * @exampleDescription Query the same referenced table multiple times
+    * If you need to query the same referenced table twice, use the name of the
+    * joined column to identify which join to use. You can also give each
+    * column an alias.
+    *
+    * @example Query the same referenced table multiple times
+    * ```ts
+    * const { data, error } = await supabase
+    *   .from('messages')
+    *   .select(`
+    *     content,
+    *     from:sender_id(name),
+    *     to:receiver_id(name)
+    *   `)
+    *
+    * // To infer types, use the name of the table (in this case `users`) and
+    * // the name of the foreign key constraint.
+    * const { data, error } = await supabase
+    *   .from('messages')
+    *   .select(`
+    *     content,
+    *     from:users!messages_sender_id_fkey(name),
+    *     to:users!messages_receiver_id_fkey(name)
+    *   `)
+    * ```
+    *
+    * @exampleSql Query the same referenced table multiple times
+    * ```sql
+    *  create table
+    *  users (id int8 primary key, name text);
+    *
+    *  create table
+    *    messages (
+    *      sender_id int8 not null references users,
+    *      receiver_id int8 not null references users,
+    *      content text
+    *    );
+    *
+    *  insert into
+    *    users (id, name)
+    *  values
+    *    (1, 'Kiran'),
+    *    (2, 'Evan');
+    *
+    *  insert into
+    *    messages (sender_id, receiver_id, content)
+    *  values
+    *    (1, 2, '👋');
+    *  ```
+    * ```
+    *
+    * @exampleResponse Query the same referenced table multiple times
+    * ```json
+    * {
+    *   "data": [
+    *     {
+    *       "content": "👋",
+    *       "from": {
+    *         "name": "Kiran"
+    *       },
+    *       "to": {
+    *         "name": "Evan"
+    *       }
+    *     }
+    *   ],
+    *   "status": 200,
+    *   "statusText": "OK"
+    * }
+    * ```
+    *
+    * @exampleDescription Query nested foreign tables through a join table
+    * You can use the result of a joined table to gather data in
+    * another foreign table. With multiple references to the same foreign
+    * table you must specify the column on which to conduct the join.
+    *
+    * @example Query nested foreign tables through a join table
+    * ```ts
+    *   const { data, error } = await supabase
+    *     .from('games')
+    *     .select(`
+    *       game_id:id,
+    *       away_team:teams!games_away_team_fkey (
+    *         users (
+    *           id,
+    *           name
+    *         )
+    *       )
+    *     `)
+    *
+    * ```
+    *
+    * @exampleSql Query nested foreign tables through a join table
+    * ```sql
+    * ```sql
+    * create table
+    *   users (
+    *     id int8 primary key,
+    *     name text
+    *   );
+    * create table
+    *   teams (
+    *     id int8 primary key,
+    *     name text
+    *   );
+    * -- join table
+    * create table
+    *   users_teams (
+    *     user_id int8 not null references users,
+    *     team_id int8 not null references teams,
+    *
+    *     primary key (user_id, team_id)
+    *   );
+    * create table
+    *   games (
+    *     id int8 primary key,
+    *     home_team int8 not null references teams,
+    *     away_team int8 not null references teams,
+    *     name text
+    *   );
+    *
+    * insert into users (id, name)
+    * values
+    *   (1, 'Kiran'),
+    *   (2, 'Evan');
+    * insert into
+    *   teams (id, name)
+    * values
+    *   (1, 'Green'),
+    *   (2, 'Blue');
+    * insert into
+    *   users_teams (user_id, team_id)
+    * values
+    *   (1, 1),
+    *   (1, 2),
+    *   (2, 2);
+    * insert into
+    *   games (id, home_team, away_team, name)
+    * values
+    *   (1, 1, 2, 'Green vs Blue'),
+    *   (2, 2, 1, 'Blue vs Green');
+    * ```
+    *
+    * @exampleResponse Query nested foreign tables through a join table
+    * ```json
+    *   {
+    *     "data": [
+    *       {
+    *         "game_id": 1,
+    *         "away_team": {
+    *           "users": [
+    *             {
+    *               "id": 1,
+    *               "name": "Kiran"
+    *             },
+    *             {
+    *               "id": 2,
+    *               "name": "Evan"
+    *             }
+    *           ]
+    *         }
+    *       },
+    *       {
+    *         "game_id": 2,
+    *         "away_team": {
+    *           "users": [
+    *             {
+    *               "id": 1,
+    *               "name": "Kiran"
+    *             }
+    *           ]
+    *         }
+    *       }
+    *     ],
+    *     "status": 200,
+    *     "statusText": "OK"
+    *   }
+    *
+    * ```
+    *
+    * @exampleDescription Filtering through referenced tables
+    * If the filter on a referenced table's column is not satisfied, the referenced
+    * table returns `[]` or `null` but the parent table is not filtered out.
+    * If you want to filter out the parent table rows, use the `!inner` hint
+    *
+    * @example Filtering through referenced tables
+    * ```ts
+    * const { data, error } = await supabase
+    *   .from('instruments')
+    *   .select('name, orchestral_sections(*)')
+    *   .eq('orchestral_sections.name', 'percussion')
+    * ```
+    *
+    * @exampleSql Filtering through referenced tables
+    * ```sql
+    * create table
+    *   orchestral_sections (id int8 primary key, name text);
+    * create table
+    *   instruments (
+    *     id int8 primary key,
+    *     section_id int8 not null references orchestral_sections,
+    *     name text
+    *   );
+    *
+    * insert into
+    *   orchestral_sections (id, name)
+    * values
+    *   (1, 'strings'),
+    *   (2, 'woodwinds');
+    * insert into
+    *   instruments (id, section_id, name)
+    * values
+    *   (1, 2, 'flute'),
+    *   (2, 1, 'violin');
+    * ```
+    *
+    * @exampleResponse Filtering through referenced tables
+    * ```json
+    * {
+    *   "data": [
+    *     {
+    *       "name": "flute",
+    *       "orchestral_sections": null
+    *     },
+    *     {
+    *       "name": "violin",
+    *       "orchestral_sections": null
+    *     }
+    *   ],
+    *   "status": 200,
+    *   "statusText": "OK"
+    * }
+    * ```
+    *
+    * @exampleDescription Querying referenced table with count
+    * You can get the number of rows in a related table by using the
+    * **count** property.
+    *
+    * @example Querying referenced table with count
+    * ```ts
+    * const { data, error } = await supabase
+    *   .from('orchestral_sections')
+    *   .select(`*, instruments(count)`)
+    * ```
+    *
+    * @exampleSql Querying referenced table with count
+    * ```sql
+    * create table orchestral_sections (
+    *   "id" "uuid" primary key default "extensions"."uuid_generate_v4"() not null,
+    *   "name" text
+    * );
+    *
+    * create table characters (
+    *   "id" "uuid" primary key default "extensions"."uuid_generate_v4"() not null,
+    *   "name" text,
+    *   "section_id" "uuid" references public.orchestral_sections on delete cascade
+    * );
+    *
+    * with section as (
+    *   insert into orchestral_sections (name)
+    *   values ('strings') returning id
+    * )
+    * insert into instruments (name, section_id) values
+    * ('violin', (select id from section)),
+    * ('viola', (select id from section)),
+    * ('cello', (select id from section)),
+    * ('double bass', (select id from section));
+    * ```
+    *
+    * @exampleResponse Querying referenced table with count
+    * ```json
+    * [
+    *   {
+    *     "id": "693694e7-d993-4360-a6d7-6294e325d9b6",
+    *     "name": "strings",
+    *     "instruments": [
+    *       {
+    *         "count": 4
+    *       }
+    *     ]
+    *   }
+    * ]
+    * ```
+    *
+    * @exampleDescription Querying with count option
+    * You can get the number of rows by using the
+    * [count](/docs/reference/javascript/select#parameters) option.
+    *
+    * @example Querying with count option
+    * ```ts
+    * const { count, error } = await supabase
+    *   .from('characters')
+    *   .select('*', { count: 'exact', head: true })
+    * ```
+    *
+    * @exampleSql Querying with count option
+    * ```sql
+    * create table
+    *   characters (id int8 primary key, name text);
+    *
+    * insert into
+    *   characters (id, name)
+    * values
+    *   (1, 'Luke'),
+    *   (2, 'Leia'),
+    *   (3, 'Han');
+    * ```
+    *
+    * @exampleResponse Querying with count option
+    * ```json
+    * {
+    *   "count": 3,
+    *   "status": 200,
+    *   "statusText": "OK"
+    * }
+    * ```
+    *
+    * @exampleDescription Querying JSON data
+    * You can select and filter data inside of
+    * [JSON](/docs/guides/database/json) columns. Postgres offers some
+    * [operators](/docs/guides/database/json#query-the-jsonb-data) for
+    * querying JSON data.
+    *
+    * @example Querying JSON data
+    * ```ts
+    * const { data, error } = await supabase
+    *   .from('users')
+    *   .select(`
+    *     id, name,
+    *     address->city
+    *   `)
+    * ```
+    *
+    * @exampleSql Querying JSON data
+    * ```sql
+    * create table
+    *   users (
+    *     id int8 primary key,
+    *     name text,
+    *     address jsonb
+    *   );
+    *
+    * insert into
+    *   users (id, name, address)
+    * values
+    *   (1, 'Frodo', '{"city":"Hobbiton"}');
+    * ```
+    *
+    * @exampleResponse Querying JSON data
+    * ```json
+    * {
+    *   "data": [
+    *     {
+    *       "id": 1,
+    *       "name": "Frodo",
+    *       "city": "Hobbiton"
+    *     }
+    *   ],
+    *   "status": 200,
+    *   "statusText": "OK"
+    * }
+    * ```
+    *
+    * @exampleDescription Querying referenced table with inner join
+    * If you don't want to return the referenced table contents, you can leave the parenthesis empty.
+    * Like `.select('name, orchestral_sections!inner()')`.
+    *
+    * @example Querying referenced table with inner join
+    * ```ts
+    * const { data, error } = await supabase
+    *   .from('instruments')
+    *   .select('name, orchestral_sections!inner(name)')
+    *   .eq('orchestral_sections.name', 'woodwinds')
+    *   .limit(1)
+    * ```
+    *
+    * @exampleSql Querying referenced table with inner join
+    * ```sql
+    * create table orchestral_sections (
+    *   "id" "uuid" primary key default "extensions"."uuid_generate_v4"() not null,
+    *   "name" text
+    * );
+    *
+    * create table instruments (
+    *   "id" "uuid" primary key default "extensions"."uuid_generate_v4"() not null,
+    *   "name" text,
+    *   "section_id" "uuid" references public.orchestral_sections on delete cascade
+    * );
+    *
+    * with section as (
+    *   insert into orchestral_sections (name)
+    *   values ('woodwinds') returning id
+    * )
+    * insert into instruments (name, section_id) values
+    * ('flute', (select id from section)),
+    * ('clarinet', (select id from section)),
+    * ('bassoon', (select id from section)),
+    * ('piccolo', (select id from section));
+    * ```
+    *
+    * @exampleResponse Querying referenced table with inner join
+    * ```json
+    * {
+    *   "data": [
+    *     {
+    *       "name": "flute",
+    *       "orchestral_sections": {"name": "woodwinds"}
+    *     }
+    *   ],
+    *   "status": 200,
+    *   "statusText": "OK"
+    * }
+    * ```
+    *
+    * @exampleDescription Switching schemas per query
+    * In addition to setting the schema during initialization, you can also switch schemas on a per-query basis.
+    * Make sure you've set up your [database privileges and API settings](/docs/guides/api/using-custom-schemas).
+    *
+    * @example Switching schemas per query
+    * ```ts
+    * const { data, error } = await supabase
+    *   .schema('myschema')
+    *   .from('mytable')
+    *   .select()
+    * ```
+    *
+    * @exampleSql Switching schemas per query
+    * ```sql
+    * create schema myschema;
+    *
+    * create table myschema.mytable (
+    *   id uuid primary key default gen_random_uuid(),
+    *   data text
+    * );
+    *
+    * insert into myschema.mytable (data) values ('mydata');
+    * ```
+    *
+    * @exampleResponse Switching schemas per query
+    * ```json
+    * {
+    *   "data": [
+    *     {
+    *       "id": "4162e008-27b0-4c0f-82dc-ccaeee9a624d",
+    *       "data": "mydata"
+    *     }
+    *   ],
+    *   "status": 200,
+    *   "statusText": "OK"
+    * }
+    * ```
+    */
   select(columns, options) {
     const { head: head2 = false, count } = options !== null && options !== void 0 ? options : {};
     const method = head2 ? "HEAD" : "GET";
@@ -14511,8 +14513,6 @@ var PostgrestClient = class PostgrestClient2 {
     });
   }
 };
-
-// node_modules/@supabase/realtime-js/dist/module/lib/websocket-factory.js
 var WebSocketFactory = class {
   /**
    * Static-only utility – prevent instantiation.
@@ -14614,11 +14614,7 @@ Suggested solution: ${env.workaround}`;
   }
 };
 var websocket_factory_default = WebSocketFactory;
-
-// node_modules/@supabase/realtime-js/dist/module/lib/version.js
 var version = "2.117.2";
-
-// node_modules/@supabase/realtime-js/dist/module/lib/constants.js
 var DEFAULT_VERSION = `realtime-js/${version}`;
 var VSN_1_0_0 = "1.0.0";
 var VSN_2_0_0 = "2.0.0";
@@ -14648,8 +14644,6 @@ var CONNECTION_STATE = {
   closing: "closing",
   closed: "closed"
 };
-
-// node_modules/@supabase/realtime-js/dist/module/lib/serializer.js
 var Serializer = class {
   constructor(allowedMetadataKeys) {
     this.HEADER_LENGTH = 1;
@@ -14795,8 +14789,6 @@ var Serializer = class {
     return Object.fromEntries(Object.entries(obj).filter(([key]) => keys.includes(key)));
   }
 };
-
-// node_modules/@supabase/realtime-js/dist/module/lib/transformers.js
 var PostgresTypes;
 (function(PostgresTypes2) {
   PostgresTypes2["abstime"] = "abstime";
@@ -14958,8 +14950,6 @@ var httpEndpointURL = (socketUrl) => {
   }
   return wsUrl.href;
 };
-
-// node_modules/@supabase/phoenix/priv/static/phoenix.mjs
 var closure = (value) => {
   if (typeof value === "function") {
     return (
@@ -16777,8 +16767,6 @@ var Socket = class {
     }
   }
 };
-
-// node_modules/@supabase/realtime-js/dist/module/phoenix/presenceAdapter.js
 var PresenceAdapter = class _PresenceAdapter {
   constructor(channel, opts) {
     const phoenixOptions = phoenixPresenceOptions(opts);
@@ -16869,8 +16857,6 @@ function phoenixPresenceOptions(opts) {
 function parseCurrentPresences(currentPresences) {
   return (currentPresences === null || currentPresences === void 0 ? void 0 : currentPresences.metas) ? transformState(currentPresences) : [];
 }
-
-// node_modules/@supabase/realtime-js/dist/module/RealtimePresence.js
 var REALTIME_PRESENCE_LISTEN_EVENTS;
 (function(REALTIME_PRESENCE_LISTEN_EVENTS2) {
   REALTIME_PRESENCE_LISTEN_EVENTS2["SYNC"] = "sync";
@@ -16903,8 +16889,6 @@ var RealtimePresence = class {
     this.presenceAdapter = new PresenceAdapter(this.channel.channelAdapter, opts);
   }
 };
-
-// node_modules/@supabase/realtime-js/dist/module/lib/normalizeChannelError.js
 function normalizeChannelError(reason) {
   if (reason instanceof Error) {
     return reason;
@@ -16922,8 +16906,6 @@ function normalizeChannelError(reason) {
   }
   return new Error("channel error: connection lost");
 }
-
-// node_modules/@supabase/realtime-js/dist/module/phoenix/channelAdapter.js
 var ChannelAdapter = class {
   constructor(socket, topic, params) {
     const phoenixParams = phoenixChannelParams(params);
@@ -17021,8 +17003,6 @@ function phoenixChannelParams(options) {
     }, options.config)
   };
 }
-
-// node_modules/@supabase/realtime-js/dist/module/RealtimePostgresFilterBuilder.js
 var PostgrestReservedCharsRegexp2 = /[,()"\\]/;
 var needsQuoting = (value) => PostgrestReservedCharsRegexp2.test(value) || value !== value.trim();
 var quote = (value) => `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
@@ -17135,8 +17115,6 @@ var RealtimePostgresFilterBuilder = class {
     return this.build();
   }
 };
-
-// node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js
 var REALTIME_POSTGRES_CHANGES_LISTEN_EVENT;
 (function(REALTIME_POSTGRES_CHANGES_LISTEN_EVENT2) {
   REALTIME_POSTGRES_CHANGES_LISTEN_EVENT2["ALL"] = "*";
@@ -17866,8 +17844,6 @@ var RealtimeChannel = class _RealtimeChannel {
     return records;
   }
 };
-
-// node_modules/@supabase/realtime-js/dist/module/phoenix/socketAdapter.js
 var SocketAdapter = class {
   constructor(endPoint, options) {
     this.socket = new Socket(endPoint, options);
@@ -17978,8 +17954,6 @@ var SocketAdapter = class {
     return this.socket;
   }
 };
-
-// node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js
 var CONNECTION_TIMEOUTS = {
   HEARTBEAT_INTERVAL: 25e3,
   RECONNECT_DELAY: 10,
@@ -18644,8 +18618,6 @@ var RealtimeClient = class {
     }
   }
 };
-
-// node_modules/iceberg-js/dist/index.mjs
 var IcebergError = class extends Error {
   constructor(message, opts) {
     super(message);
@@ -19177,8 +19149,6 @@ var IcebergRestCatalog = class {
     return this.tableOps.createTableIfNotExists(namespace, request);
   }
 };
-
-// node_modules/@supabase/storage-js/dist/index.mjs
 function _typeof2(o) {
   "@babel/helpers - typeof";
   return _typeof2 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$1) {
@@ -22148,11 +22118,7 @@ var StorageClient = class extends StorageBucketApi {
     return new StorageAnalyticsClient(this.url + "/iceberg", this.headers, this.fetch);
   }
 };
-
-// node_modules/@supabase/auth-js/dist/module/lib/version.js
 var version3 = "2.117.2";
-
-// node_modules/@supabase/auth-js/dist/module/lib/constants.js
 var AUTO_REFRESH_TICK_DURATION_MS = 30 * 1e3;
 var AUTO_REFRESH_TICK_THRESHOLD = 3;
 var EXPIRY_MARGIN_MS = AUTO_REFRESH_TICK_THRESHOLD * AUTO_REFRESH_TICK_DURATION_MS;
@@ -22171,8 +22137,6 @@ var BASE64URL_REGEX = /^([a-z0-9_-]{4})*($|[a-z0-9_-]{3}$|[a-z0-9_-]{2}$)$/i;
 var PKCE_FLOW_ID_PARAM = "sb_flow_id";
 var PKCE_MAX_CONCURRENT_FLOWS = 5;
 var JWKS_TTL = 10 * 60 * 1e3;
-
-// node_modules/@supabase/auth-js/dist/module/lib/errors.js
 var AuthError = class extends Error {
   constructor(message, status, code) {
     super(message);
@@ -22294,8 +22258,6 @@ var AuthInvalidJwtError = class extends CustomAuthError {
     super(message, "AuthInvalidJwtError", 400, "invalid_jwt");
   }
 };
-
-// node_modules/@supabase/auth-js/dist/module/lib/base64url.js
 var TO_BASE64URL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".split("");
 var IGNORE_BASE64URL = " 	\n\r=".split("");
 var FROM_BASE64URL = (() => {
@@ -22456,14 +22418,12 @@ function bytesToBase64URL(bytes) {
   byteToBase64URL(null, state, onChar);
   return result.join("");
 }
-
-// node_modules/@supabase/auth-js/dist/module/lib/helpers.js
 function expiresAt(expiresIn) {
   const timeNow = Math.round(Date.now() / 1e3);
   return timeNow + expiresIn;
 }
 function generateCallbackId() {
-  return Symbol("auth-callback");
+  return /* @__PURE__ */ Symbol("auth-callback");
 }
 var isBrowser = () => typeof window !== "undefined" && typeof document !== "undefined";
 var localStorageWriteTests = {
@@ -22829,8 +22789,6 @@ function insecureUserWarningProxy(user, suppressWarningRef) {
 function deepClone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
-
-// node_modules/@supabase/auth-js/dist/module/lib/fetch.js
 var _getErrorMessage2 = (err) => {
   if (typeof err === "object" && err !== null) {
     const e = err;
@@ -22998,11 +22956,7 @@ function _noResolveJsonResponse(data) {
 function hasSession(data) {
   return !!data.access_token && !!data.refresh_token && !!data.expires_in;
 }
-
-// node_modules/@supabase/auth-js/dist/module/lib/types.js
 var SIGN_OUT_SCOPES = ["global", "local", "others"];
-
-// node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js
 var GoTrueAdminApi = class {
   /**
    * Creates an admin API client that can be used to manage users and OAuth clients.
@@ -24069,8 +24023,6 @@ var GoTrueAdminApi = class {
     }
   }
 };
-
-// node_modules/@supabase/auth-js/dist/module/lib/local-storage.js
 function memoryLocalStorageAdapter(store = {}) {
   return {
     getItem: (key) => {
@@ -24084,8 +24036,6 @@ function memoryLocalStorageAdapter(store = {}) {
     }
   };
 }
-
-// node_modules/@supabase/auth-js/dist/module/lib/locks.js
 var internals = {
   /**
    * @experimental
@@ -24098,8 +24048,6 @@ var LockAcquireTimeoutError = class extends Error {
     this.isAcquireTimeout = true;
   }
 };
-
-// node_modules/@supabase/auth-js/dist/module/lib/polyfills.js
 function polyfillGlobalThis() {
   if (typeof globalThis === "object")
     return;
@@ -24118,8 +24066,6 @@ function polyfillGlobalThis() {
     }
   }
 }
-
-// node_modules/@supabase/auth-js/dist/module/lib/web3/ethereum.js
 function getAddress(address) {
   if (!/^0x[a-fA-F0-9]{40}$/.test(address)) {
     throw new Error(`@supabase/auth-js: Address "${address}" is invalid.`);
@@ -24186,8 +24132,6 @@ Request ID: ${requestId}`;
   return `${prefix}
 ${suffix}`;
 }
-
-// node_modules/@supabase/auth-js/dist/module/lib/webauthn.errors.js
 var WebAuthnError = class extends Error {
   constructor({ message, code, cause, name }) {
     var _a;
@@ -24361,8 +24305,6 @@ function identifyAuthenticationError({ error, options }) {
     cause: error
   });
 }
-
-// node_modules/@supabase/auth-js/dist/module/lib/webauthn.js
 var WebAuthnAbortService = class {
   /**
    * Create an abort signal for a new WebAuthn operation.
@@ -24884,8 +24826,6 @@ var WebAuthnApi = class {
     }
   }
 };
-
-// node_modules/@supabase/auth-js/dist/module/GoTrueClient.js
 polyfillGlobalThis();
 var DEFAULT_OPTIONS = {
   url: GOTRUE_URL,
@@ -30264,12 +30204,8 @@ var GoTrueClient = class _GoTrueClient {
 };
 GoTrueClient.nextInstanceID = {};
 var GoTrueClient_default = GoTrueClient;
-
-// node_modules/@supabase/auth-js/dist/module/AuthClient.js
 var AuthClient = GoTrueClient_default;
 var AuthClient_default = AuthClient;
-
-// node_modules/@supabase/supabase-js/dist/index.mjs
 var version4 = "2.117.2";
 var JS_ENV = "";
 var JS_RUNTIME_VERSION;
@@ -30535,220 +30471,6 @@ var SupabaseAuthClient = class extends AuthClient_default {
   }
 };
 var SupabaseClient = class {
-  /**
-  * Create a new client for use in the browser.
-  *
-  * @category Initializing
-  *
-  * @param supabaseUrl The unique Supabase URL which is supplied when you create a new project in your project dashboard.
-  * @param supabaseKey The unique Supabase Key which is supplied when you create a new project in your project dashboard.
-  * @param options Optional configuration for the client:
-  * - `db.schema` — You can switch in between schemas. The schema needs to be on the list of exposed schemas inside Supabase.
-  * - `auth.autoRefreshToken` — Set to `true` if you want to automatically refresh the token before expiring.
-  * - `auth.persistSession` — Set to `true` if you want to automatically save the user session into local storage.
-  * - `auth.detectSessionInUrl` — Set to `true` if you want to automatically detect OAuth grants in the URL and sign in the user.
-  * - `realtime` — Options passed along to the realtime-js constructor.
-  * - `storage` — Options passed along to the storage-js constructor.
-  * - `global.fetch` — A custom fetch implementation.
-  * - `global.headers` — Any additional headers to send with each network request.
-  *
-  * @example Creating a client
-  * ```js
-  * import { createClient } from '@supabase/supabase-js'
-  *
-  * // Create a single supabase client for interacting with your database
-  * const supabase = createClient('https://xyzcompany.supabase.co', 'your-publishable-key')
-  * ```
-  *
-  * @example With a custom domain
-  * ```js
-  * import { createClient } from '@supabase/supabase-js'
-  *
-  * // Use a custom domain as the supabase URL
-  * const supabase = createClient('https://my-custom-domain.com', 'your-publishable-key')
-  * ```
-  *
-  * @example With additional parameters
-  * ```js
-  * import { createClient } from '@supabase/supabase-js'
-  *
-  * const options = {
-  *   db: {
-  *     schema: 'public',
-  *   },
-  *   auth: {
-  *     autoRefreshToken: true,
-  *     persistSession: true,
-  *     detectSessionInUrl: true
-  *   },
-  *   global: {
-  *     headers: { 'x-my-custom-header': 'my-app-name' },
-  *   },
-  * }
-  * const supabase = createClient("https://xyzcompany.supabase.co", "your-publishable-key", options)
-  * ```
-  *
-  * @exampleDescription With custom schemas
-  * By default the API server points to the `public` schema. You can enable other database schemas within the Dashboard.
-  * Go to [Settings > API > Exposed schemas](/dashboard/project/_/settings/api) and add the schema which you want to expose to the API.
-  *
-  * Note: each client connection can only access a single schema, so the code above can access the `other_schema` schema but cannot access the `public` schema.
-  *
-  * @example With custom schemas
-  * ```js
-  * import { createClient } from '@supabase/supabase-js'
-  *
-  * const supabase = createClient('https://xyzcompany.supabase.co', 'your-publishable-key', {
-  *   // Provide a custom schema. Defaults to "public".
-  *   db: { schema: 'other_schema' }
-  * })
-  * ```
-  *
-  * @exampleDescription Custom fetch implementation
-  * `supabase-js` uses the runtime's global `fetch` to make HTTP requests,
-  * but an alternative `fetch` implementation can be provided as an option.
-  * This is useful in environments where the global `fetch` is unavailable or where you want to customize request behavior.
-  *
-  * @example Custom fetch implementation
-  * ```js
-  * import { createClient } from '@supabase/supabase-js'
-  *
-  * const supabase = createClient('https://xyzcompany.supabase.co', 'your-publishable-key', {
-  *   global: { fetch: fetch.bind(globalThis) }
-  * })
-  * ```
-  *
-  * @exampleDescription React Native options with AsyncStorage
-  * For React Native we recommend using `AsyncStorage` as the storage implementation for Supabase Auth.
-  *
-  * @example React Native options with AsyncStorage
-  * ```js
-  * import 'react-native-url-polyfill/auto'
-  * import { createClient } from '@supabase/supabase-js'
-  * import AsyncStorage from "@react-native-async-storage/async-storage";
-  *
-  * const supabase = createClient("https://xyzcompany.supabase.co", "your-publishable-key", {
-  *   auth: {
-  *     storage: AsyncStorage,
-  *     autoRefreshToken: true,
-  *     persistSession: true,
-  *     detectSessionInUrl: false,
-  *   },
-  * });
-  * ```
-  *
-  * @exampleDescription React Native options with Expo SecureStore
-  * If you wish to encrypt the user's session information, you can use `aes-js` and store the encryption key in Expo SecureStore.
-  * The `aes-js` library, a reputable JavaScript-only implementation of the AES encryption algorithm in CTR mode.
-  * A new 256-bit encryption key is generated using the `react-native-get-random-values` library.
-  * This key is stored inside Expo's SecureStore, while the value is encrypted and placed inside AsyncStorage.
-  *
-  * Please make sure that:
-  * - You keep the `expo-secure-store`, `aes-js` and `react-native-get-random-values` libraries up-to-date.
-  * - Choose the correct [`SecureStoreOptions`](https://docs.expo.dev/versions/latest/sdk/securestore/#securestoreoptions) for your app's needs.
-  *   E.g. [`SecureStore.WHEN_UNLOCKED`](https://docs.expo.dev/versions/latest/sdk/securestore/#securestorewhen_unlocked) regulates when the data can be accessed.
-  * - Carefully consider optimizations or other modifications to the above example, as those can lead to introducing subtle security vulnerabilities.
-  *
-  * @example React Native options with Expo SecureStore
-  * ```ts
-  * import 'react-native-url-polyfill/auto'
-  * import { createClient } from '@supabase/supabase-js'
-  * import AsyncStorage from '@react-native-async-storage/async-storage';
-  * import * as SecureStore from 'expo-secure-store';
-  * import * as aesjs from 'aes-js';
-  * import 'react-native-get-random-values';
-  *
-  * // As Expo's SecureStore does not support values larger than 2048
-  * // bytes, an AES-256 key is generated and stored in SecureStore, while
-  * // it is used to encrypt/decrypt values stored in AsyncStorage.
-  * class LargeSecureStore {
-  *   private async _encrypt(key: string, value: string) {
-  *     const encryptionKey = crypto.getRandomValues(new Uint8Array(256 / 8));
-  *
-  *     const cipher = new aesjs.ModeOfOperation.ctr(encryptionKey, new aesjs.Counter(1));
-  *     const encryptedBytes = cipher.encrypt(aesjs.utils.utf8.toBytes(value));
-  *
-  *     await SecureStore.setItemAsync(key, aesjs.utils.hex.fromBytes(encryptionKey));
-  *
-  *     return aesjs.utils.hex.fromBytes(encryptedBytes);
-  *   }
-  *
-  *   private async _decrypt(key: string, value: string) {
-  *     const encryptionKeyHex = await SecureStore.getItemAsync(key);
-  *     if (!encryptionKeyHex) {
-  *       return encryptionKeyHex;
-  *     }
-  *
-  *     const cipher = new aesjs.ModeOfOperation.ctr(aesjs.utils.hex.toBytes(encryptionKeyHex), new aesjs.Counter(1));
-  *     const decryptedBytes = cipher.decrypt(aesjs.utils.hex.toBytes(value));
-  *
-  *     return aesjs.utils.utf8.fromBytes(decryptedBytes);
-  *   }
-  *
-  *   async getItem(key: string) {
-  *     const encrypted = await AsyncStorage.getItem(key);
-  *     if (!encrypted) { return encrypted; }
-  *
-  *     return await this._decrypt(key, encrypted);
-  *   }
-  *
-  *   async removeItem(key: string) {
-  *     await AsyncStorage.removeItem(key);
-  *     await SecureStore.deleteItemAsync(key);
-  *   }
-  *
-  *   async setItem(key: string, value: string) {
-  *     const encrypted = await this._encrypt(key, value);
-  *
-  *     await AsyncStorage.setItem(key, encrypted);
-  *   }
-  * }
-  *
-  * const supabase = createClient("https://xyzcompany.supabase.co", "your-publishable-key", {
-  *   auth: {
-  *     storage: new LargeSecureStore(),
-  *     autoRefreshToken: true,
-  *     persistSession: true,
-  *     detectSessionInUrl: false,
-  *   },
-  * });
-  * ```
-  *
-  * @example With a database query
-  * ```ts
-  * import { createClient } from '@supabase/supabase-js'
-  *
-  * const supabase = createClient('https://xyzcompany.supabase.co', 'your-publishable-key')
-  *
-  * const { data } = await supabase.from('profiles').select('*')
-  * ```
-  *
-  * @exampleDescription With OpenTelemetry tracing
-  * Opt in to W3C trace context propagation so the `trace_id` from your
-  * client-side spans is attached to Supabase requests and appears in API
-  * Gateway and Edge Function logs. Requires `@opentelemetry/api` to be
-  * installed in your application and the tracing runtime to be loaded via
-  * `import '@supabase/supabase-js/tracing'`. See [Tracing with the JS SDK](https://supabase.com/docs/guides/telemetry/client-side-tracing).
-  *
-  * @example With OpenTelemetry tracing
-  * ```ts
-  * import '@supabase/supabase-js/tracing'
-  * import { createClient } from '@supabase/supabase-js'
-  * import { trace } from '@opentelemetry/api'
-  *
-  * const supabase = createClient('https://xyzcompany.supabase.co', 'your-publishable-key', {
-  *   tracePropagation: true,
-  * })
-  *
-  * const tracer = trace.getTracer('my-app')
-  *
-  * await tracer.startActiveSpan('fetch-users', async (span) => {
-  *   // Outgoing request carries the active trace context.
-  *   const { data, error } = await supabase.from('users').select('*')
-  *   span.end()
-  * })
-  * ```
-  */
   constructor(supabaseUrl, supabaseKey, options) {
     var _settings$auth$storag, _settings$global$head;
     this.supabaseUrl = supabaseUrl;
@@ -31010,23 +30732,13 @@ function shouldShowDeprecationWarning() {
   return parseInt(versionMatch[1], 10) <= 20;
 }
 if (shouldShowDeprecationWarning()) console.warn("\u26A0\uFE0F  Node.js 20 and below are deprecated and will no longer be supported in future versions of @supabase/supabase-js. Please upgrade to Node.js 22 or later. For more information, visit: https://github.com/orgs/supabase/discussions/45715");
-
-// src/ts/app.ts
 init_dist();
-
-// node_modules/@capacitor/geolocation/dist/esm/index.js
 init_dist();
 var Geolocation2 = registerPlugin("Geolocation", {
   web: () => Promise.resolve().then(() => (init_web(), web_exports)).then((m) => new m.GeolocationWeb())
 });
-
-// node_modules/@capacitor/camera/dist/esm/index.js
 init_dist();
-
-// node_modules/@capacitor/camera/dist/esm/web.js
 init_dist();
-
-// node_modules/@capacitor/camera/dist/esm/definitions.js
 var CameraSource;
 (function(CameraSource2) {
   CameraSource2["Prompt"] = "PROMPT";
@@ -31044,8 +30756,6 @@ var CameraResultType;
   CameraResultType2["Base64"] = "base64";
   CameraResultType2["DataUrl"] = "dataUrl";
 })(CameraResultType || (CameraResultType = {}));
-
-// node_modules/@capacitor/camera/dist/esm/web.js
 var CameraWeb = class extends WebPlugin {
   async getPhoto(options) {
     return new Promise(async (resolve, reject) => {
@@ -31271,25 +30981,17 @@ var CameraWeb = class extends WebPlugin {
   }
 };
 var Camera = new CameraWeb();
-
-// node_modules/@capacitor/camera/dist/esm/index.js
 var Camera2 = registerPlugin("Camera", {
   web: () => new CameraWeb()
 });
-
-// node_modules/@capacitor/app/dist/esm/index.js
 init_dist();
 var App = registerPlugin("App", {
   web: () => Promise.resolve().then(() => (init_web2(), web_exports2)).then((m) => new m.AppWeb())
 });
-
-// node_modules/@capacitor/browser/dist/esm/index.js
 init_dist();
 var Browser2 = registerPlugin("Browser", {
   web: () => Promise.resolve().then(() => (init_web3(), web_exports3)).then((m) => new m.BrowserWeb())
 });
-
-// src/ts/app.ts
 var CFG = window.APP_CONFIG ?? { SUPABASE_URL: "", SUPABASE_KEY: "" };
 var SUPABASE_URL = CFG.SUPABASE_URL;
 var SUPABASE_KEY = CFG.SUPABASE_KEY;
@@ -31455,6 +31157,7 @@ async function buscar() {
   }
 }
 $("#qb").onclick = () => void buscar();
+$("#loc").onclick = () => void ubicar(true);
 $("#q").onkeydown = (e) => {
   if (e.key === "Enter") void buscar();
 };
@@ -31499,27 +31202,33 @@ function abrirReg(p, ll) {
   }
   R = { p, lat: p?.lat ?? ll.lat, lng: p?.lng ?? ll.lng, cats: [...p?.categorias ?? []], foto: p?.foto_url ?? null, blob: null };
   if (!p) {
-    pend = import_leaflet.default.circleMarker(ll, { radius: 7, color: "#1b5e96", weight: 2, fillColor: "#4da3e0", fillOpacity: 0.6, dashArray: "3" }).addTo(map);
+    pend = import_leaflet.default.circleMarker(ll, { radius: 9, color: "#e8730c", weight: 3, fillColor: "#e8730c", fillOpacity: 0.8 }).addTo(map);
   }
   $("#sh-det").classList.remove("on");
   const s = $("#sh-reg");
-  s.innerHTML = `<h2>${p ? "Editar registro" : "Registrar punto"}</h2>
-  <label class="f" for="rn">Nombre del lugar</label><input class="in" id="rn" value="${esc(p?.nombre)}" placeholder="Ej: Biblioteca">
-  <label class="f">\xBFQu\xE9 encontraste? <span class="muted">(puedes elegir varias)</span></label><div class="cats">${CATS.map((c) => `<button data-k="${c[0]}" class="${R.cats.includes(c[0]) ? "on" : ""}">${c[2]} ${c[1]}</button>`).join("")}</div>
-  <label class="f">Foto del sitio</label>
-  <div class="row" style="margin-top:0"><button class="btn s" id="fc">\u{1F4F7} Tomar foto</button><button class="btn s" id="fg">\u{1F5BC}\uFE0F Galer\xEDa</button></div>
-  <div class="prev" id="pv">${R.foto ? `<img src="${esc(R.foto)}" alt="Foto del sitio">` : ""}</div>
-  <label class="f" for="rd">Nota</label><textarea class="in" id="rd" rows="3" placeholder="Ej: Tiene rampa, pero la entrada es estrecha.">${esc(p?.nota)}</textarea>
-  <small class="muted" style="display:block;margin-top:8px">Coordenadas: ${R.lat.toFixed(5)}, ${R.lng.toFixed(5)}</small>
-  <div class="row"><button class="btn s" id="rc">Cancelar</button><button class="btn" id="rs">Guardar punto</button></div>
-  ${p ? '<div class="row"><button class="btn d" id="rx">Eliminar registro</button></div>' : ""}`;
+  s.innerHTML = `<div class="grip" aria-hidden="true"></div>
+  <div class="head"><h2>${p ? "Editar registro" : "Registrar punto"}</h2><button class="x" aria-label="Cerrar sin guardar">\u2715</button></div>
+  <div class="body">
+    <label class="f" for="rn">Nombre del lugar <span class="muted">(obligatorio)</span></label>
+    <input class="in" id="rn" value="${esc(p?.nombre)}" placeholder="Ej: Biblioteca">
+    <label class="f" id="lc">\xBFQu\xE9 encontraste? <span class="muted">(puedes elegir varias)</span></label>
+    <div class="cats" role="group" aria-labelledby="lc">${CATS.map((c) => `<button type="button" data-k="${c[0]}" aria-pressed="${R.cats.includes(c[0])}">${c[2]} ${c[1]}</button>`).join("")}</div>
+    <label class="f">Fotos</label>
+    <div class="row" style="margin-top:0"><button class="btn s" id="fc">\u{1F4F7} Tomar foto</button><button class="btn s" id="fg">\u{1F5BC}\uFE0F Galer\xEDa</button></div>
+    <div class="prev" id="pv">${R.foto ? `<img src="${esc(R.foto)}" alt="Foto del sitio">` : ""}</div>
+    <label class="f" for="rd">Notas</label>
+    <textarea class="in" id="rd" rows="4" placeholder="Describe el lugar. Ej: Tiene rampa, pero la entrada es estrecha.">${esc(p?.nota)}</textarea>
+    <small class="muted" style="display:block;margin-top:8px">Coordenadas: ${R.lat.toFixed(5)}, ${R.lng.toFixed(5)}</small>
+    ${p ? '<button class="btn d" id="rx" style="width:100%;margin-top:12px">Eliminar registro</button>' : ""}
+  </div>
+  <div class="foot"><button class="btn s" id="rc">Cancelar</button><button class="btn" id="rs">Guardar punto</button></div>`;
   s.classList.add("on");
   s.querySelector(".cats").onclick = (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     const k = b.dataset.k;
     R.cats = R.cats.includes(k) ? R.cats.filter((x) => x !== k) : [...R.cats, k];
-    b.classList.toggle("on", R.cats.includes(k));
+    b.setAttribute("aria-pressed", String(R.cats.includes(k)));
   };
   const tomar = async (src) => {
     const f = await foto(src);
@@ -31532,6 +31241,7 @@ function abrirReg(p, ll) {
   $("#fc").onclick = () => void tomar(CameraSource.Camera);
   $("#fg").onclick = () => void tomar(CameraSource.Photos);
   $("#rc").onclick = cerrar;
+  s.querySelector(".x").onclick = cerrar;
   $("#rs").onclick = () => void guardar();
   if (p) $("#rx").onclick = () => void borrar(p);
 }
@@ -31728,14 +31438,3 @@ supabase.auth.onAuthStateChange((_evento, s) => {
 void renderCuenta();
 void cargar();
 void ubicar();
-/*! Bundled license information:
-
-leaflet/dist/leaflet-src.js:
-  (* @preserve
-   * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
-   * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
-   *)
-
-@capacitor/core/dist/index.js:
-  (*! Capacitor: https://capacitorjs.com/ - MIT License *)
-*/

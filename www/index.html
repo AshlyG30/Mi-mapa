@@ -7,10 +7,10 @@
 
   <!-- Leaflet CSS (mapa) -->
   <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-    crossorigin=""
+          rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" />
@@ -19,45 +19,46 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="app">
-    <div id="toast"></div>
+<div id="app">
+  <div id="toast"></div>
 
-    <main>
-      <!-- Mapa -->
-      <section class="view on" id="v-mapa">
-        <div id="map"></div>
-        <div id="top">
-          <div class="sb">
-            <input id="q" type="text" placeholder="Busca un lugar" aria-label="Buscar lugar" />
-            <button id="qb" aria-label="Buscar">🔍</button>
-          </div>
-          <div id="res"></div>
-          <div id="chips"></div>
+  <main>
+    <!-- Mapa -->
+    <section class="view on" id="v-mapa">
+      <div id="map"></div>
+      <div id="top">
+        <div class="sb">
+          <input id="q" type="text" placeholder="Busca un lugar" aria-label="Buscar lugar" />
+          <button id="qb" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3"/></svg></button>
         </div>
-        <div id="hint">Acércate para ver los puntos</div>
-        <div id="rt"></div>
-      </section>
+        <div id="res"></div>
+        <div id="chips"></div>
+      </div>
+      <div id="hint">Acércate para ver los puntos</div>
+      <div id="rt"></div>
+      <button id="loc" aria-label="Centrar el mapa en mi ubicación"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/></svg></button>
+    </section>
 
-      <!-- Registros y cuenta: se dibujan desde app.ts -->
-      <section class="view" id="v-reg"></section>
-      <section class="view" id="v-cuenta"></section>
-    </main>
+    <!-- Registros y cuenta: se dibujan desde app.ts -->
+    <section class="view" id="v-reg"></section>
+    <section class="view" id="v-cuenta"></section>
+  </main>
 
-    <nav>
-      <button data-t="mapa" class="on"><b>🗺️</b>Mapa</button>
-      <button data-t="reg"><b>📋</b>Registros</button>
-      <button data-t="cuenta"><b>👤</b>Cuenta</button>
-    </nav>
+  <nav aria-label="Navegación principal">
+    <button data-t="mapa" class="on"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zM9 4v13M15 7v13"/></svg></span>Mapa</button>
+    <button data-t="reg"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>Registros</button>
+    <button data-t="cuenta"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>Cuenta</button>
+  </nav>
 
-    <!-- Panel para registrar/editar y panel de detalle -->
-    <div class="sheet" id="sh-reg"></div>
-    <div class="sheet" id="sh-det"></div>
-  </div>
+  <!-- Panel para registrar/editar y panel de detalle -->
+  <div class="sheet" id="sh-reg" role="dialog" aria-label="Registrar punto"></div>
+  <div class="sheet" id="sh-det"></div>
+</div>
 
-  <!-- Tus claves de Supabase (edita config.js) -->
-  <script src="config.js"></script>
+<!-- Tus claves de Supabase (edita config.js) -->
+<script src="config.js"></script>
 
-  <!-- App compilada y empaquetada desde TypeScript (Leaflet, Supabase y plugins de Capacitor) -->
-  <script type="module" src="app.js"></script>
+<!-- App compilada y empaquetada desde TypeScript (Leaflet, Supabase y plugins de Capacitor) -->
+<script type="module" src="app.js"></script>
 </body>
 </html>
